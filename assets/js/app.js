@@ -17,22 +17,20 @@
   function toggleTheme(){ applyTheme(html.getAttribute("data-theme")==="dark"?"light":"dark"); }
 
   /* ---- Language ------------------------------------------ */
-  const LANG_KEY = "nb_lang";
   function applyLang(l){
     html.setAttribute("data-lang", l);
     html.setAttribute("lang", l==="pt"?"pt-BR":"en");
     document.querySelectorAll("[data-lang-toggle]").forEach(b=>{ b.textContent = l==="pt"?"EN":"PT"; });
-    try{localStorage.setItem(LANG_KEY,l);}catch(e){}
   }
-  function initLang(){ let l; try{l=localStorage.getItem(LANG_KEY);}catch(e){} if(!l) l="en"; applyLang(l); }
-  function toggleLang(){ applyLang(html.getAttribute("data-lang")==="pt"?"en":"pt"); }
+  // The URL determines the language, including for crawlers and shared links.
+  function initLang(){ applyLang(html.getAttribute("data-lang")==="pt"?"pt":"en"); }
 
   /* ---- Wire up toggles ----------------------------------- */
   initTheme();
   initLang();
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-theme-toggle]")) { toggleTheme(); return; }
-    if (e.target.closest("[data-lang-toggle]")) { toggleLang(); return; }
+    // Language controls are ordinary crawlable links to the localized page.
   });
 
   /* ---- Motion (GSAP) ------------------------------------- */

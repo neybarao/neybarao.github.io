@@ -1,7 +1,7 @@
 ---
 title: "Senac, Transformação digital de um processo de matrícula"
 slug: "senac"
-meta_description: "Como uma plataforma de matrícula online em UX/UI ajudou o Senac a reduzir filas presenciais e padronizar o cadastro de alunos nos 28 estados do Brasil."
+meta_description: "Como uma plataforma de matrícula online em UX/UI ajudou o Senac a reduzir filas presenciais e padronizar o cadastro de alunos nas unidades participantes do Senac."
 year: "2018"
 client: "SENAC"
 role: "Lead Designer, pesquisa, direção de design e design system"
@@ -16,7 +16,7 @@ order: 3
 
 # Senac, Transformação digital de um processo de matrícula
 
-> **Uma plataforma de matrícula online que reduziu a superlotação presencial e trouxe consistência ao cadastro de alunos nos 28 estados do Brasil.**
+> **Uma plataforma de matrícula online que reduziu a superlotação presencial e trouxe consistência ao cadastro de alunos nas unidades participantes do Senac.**
 
 ## Visão geral
 
@@ -37,7 +37,7 @@ Como **Lead Designer**, conduzi a pesquisa, a direção de design e o design sys
 ### Principais achados
 1. **Restrição de tempo.** O horário das unidades do Senac conflitava com a jornada de trabalho dos alunos, dificultando a matrícula.
 2. **Limitação de tecnologia.** Muitos alunos não tinham computador em casa e precisavam ir a uma unidade para se matricular.
-3. **Falta de consistência.** Padronizar o cadastro nos 28 estados do Brasil, cada um com requisitos diferentes, era o desafio central.
+3. **Falta de consistência.** Padronizar o cadastro em unidades com requisitos diferentes, era o desafio central.
 
 ### Decisões de design
 O redesign atacou os problemas técnicos e de usabilidade por meio de design e estratégia de conteúdo focados. A direção veio de uma ideação extensa, apoiada nas tecnologias de inteligência já existentes no Senac para entregar soluções inteligentes e escaláveis. Prototipei no Figma, construindo uma design library baseada nas diretrizes de marca do Senac, para a plataforma parecer nativa à instituição.
@@ -51,7 +51,7 @@ O Senac lançou uma campanha de marketing e comunicação para apresentar a nova
 
 ## Reflexão [sugestão]
 
-> [A confirmar/ajustar.] Desenhar para um público com acesso desigual à tecnologia foi a verdadeira lição: o melhor fluxo não vale nada se o usuário não consegue chegar até ele. Atender pessoas em contextos muito diferentes, e 28 requisitos estaduais distintos, foi o que fez deste um problema de design que valia a pena resolver.
+> [A confirmar/ajustar.] Desenhar para um público com acesso desigual à tecnologia foi a verdadeira lição: o melhor fluxo não vale nada se o usuário não consegue chegar até ele. Atender pessoas em contextos muito diferentes, e requisitos regionais distintos, foi o que fez deste um problema de design que valia a pena resolver.
 
 ## Imagens
 

@@ -1,7 +1,7 @@
 ---
 title: "Senac, Digital transformation of an enrollment process"
 slug: "senac"
-meta_description: "How a UX/UI online enrollment platform helped Senac ease nationwide overcrowding and standardize student registration across Brazil's 28 states."
+meta_description: "How a UX/UI online enrollment platform helped Senac ease nationwide overcrowding and standardize student registration across participating Senac units."
 year: "2018"
 client: "SENAC"
 role: "Lead Designer, research, design direction & design system"
@@ -16,7 +16,7 @@ order: 3
 
 # Senac, Digital transformation of an enrollment process
 
-> **An online enrollment platform that eased in-person overcrowding and brought consistency to student registration across Brazil's 28 states.**
+> **An online enrollment platform that eased in-person overcrowding and brought consistency to student registration across participating Senac units.**
 
 ## Overview
 
@@ -37,7 +37,7 @@ As **Lead Designer**, I owned research, design direction, and the design system,
 ### Key findings
 1. **Time constraints.** Senac's office hours clashed with students' work schedules, making enrollment hard.
 2. **Technology limitations.** Many students had no computer at home and had to travel to a Senac office to enroll.
-3. **No process consistency.** Standardizing registration across Brazil's 28 states, each with different requirements, was the central challenge.
+3. **No process consistency.** Standardizing registration across units with different requirements, was the central challenge.
 
 ### Design decisions
 The redesign tackled the technical and usability issues through focused design and content strategy. Direction came from extensive ideation, leaning on Senac's existing intelligence technologies to deliver smart, scalable solutions. I prototyped in Figma, building a design library grounded in Senac's brand guidelines so the platform felt native to the institution.
@@ -51,7 +51,7 @@ Senac launched a marketing and communication campaign to introduce students to t
 
 ## Reflection [sugestão]
 
-> [A confirmar/ajustar.] Designing for an audience with uneven access to technology was the real lesson here: the best flow is worthless if your users can't reach it. Meeting people across very different contexts, and 28 different state requirements, is what made this a design problem worth solving.
+> [A confirmar/ajustar.] Designing for an audience with uneven access to technology was the real lesson here: the best flow is worthless if your users can't reach it. Meeting people across very different contexts, and different regional requirements, is what made this a design problem worth solving.
 
 ## Visuals
 

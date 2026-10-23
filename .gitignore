@@ -73,3 +73,9 @@ Temporary Items
 
 # Claude Code local config & worktrees
 .claude/
+
+# Local image-review state and recoverable backups
+__pycache__/
+*.review-tmp
+/output/imagegen/review/selection.json
+/output/imagegen/review/backups/
