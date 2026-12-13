@@ -566,7 +566,6 @@ body {
 .work-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
 }
@@ -1018,7 +1017,6 @@ body {
 
 .case-figure img {
   width: 100%;
-  border-radius: var(--radius);
   object-fit: cover;
 }
 
@@ -1281,7 +1279,6 @@ body {
 
 .lab-item__media figure {
   position: relative;
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
 }
