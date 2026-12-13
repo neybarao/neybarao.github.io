@@ -1373,6 +1373,21 @@ body {
   margin-top: 1.75rem;
 }
 
+.lab-case__links {
+  justify-content: center;
+  margin-top: 0;
+}
+
+.case-faq__q {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.lab-case-hero {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.92)), var(--case-img);
+}
+
 /* Home teaser */
 .work__grid--even .work-card:first-child {
   grid-column: auto;
