@@ -29,7 +29,7 @@ jobs:
       - name: Assemble site (publishable files only)
         run: |
           mkdir -p _site
-          cp index.html 404.html robots.txt sitemap.xml site.webmanifest _site/
+          cp index.html 404.html robots.txt sitemap.xml site.webmanifest favicon.svg favicon.ico apple-touch-icon.png _site/
           cp -r assets work experiments pt _site/
           # Preserve the custom domain on every deploy
           [ -f CNAME ] && cp CNAME _site/ || true
