@@ -344,11 +344,14 @@ body {
 }
 
 .tool-btn {
+  display: inline-grid;
+  place-items: center;
+  height: 30px;
   font-family: var(--font-mono);
   font-size: 10px;
+  line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding-top: 6px;
   opacity: 0.8;
   transition: opacity 0.2s;
 }
@@ -492,8 +495,14 @@ body {
   text-shadow: 0 6px 38px rgba(0, 0, 0, 0.2);
 }
 
+.hero__name--phrase {
+  font-size: clamp(64px, 10.4vw, 176px);
+  line-height: 0.74;
+}
+
 .hero__line {
   display: block;
+  white-space: nowrap;
   animation: title-in 0.9s var(--ease) both;
 }
 
@@ -525,15 +534,21 @@ body {
   transition-duration: 0.18s;
 }
 
+/* Bottom row on a 12-column grid, everything sits on one bottom line:
+   intro 1–5 · explore 7–8 · now showing 9–10 · switcher 11–12 */
 .hero__foot {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
-  gap: 24px;
+  column-gap: 24px;
   margin-top: 70px;
   padding-top: 20px;
+}
+
+.hero__intro {
+  grid-column: 1 / span 5;
 }
 
 .hero__intro p {
@@ -545,20 +560,35 @@ body {
 }
 
 .hero__foot .round-link {
-  justify-self: end;
-  margin-right: 48px;
+  grid-column: 7 / span 2;
+  justify-self: start;
 }
 
 .hero__showing {
+  grid-column: 9 / span 2;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  text-align: right;
-  min-width: 120px;
+  text-align: left;
+  min-width: 0;
+}
+
+.hero__showing strong {
+  display: block;
+  font-weight: inherit;
+}
+
+.hero__showing strong.is-changing {
+  animation: showing-in 0.7s var(--ease) both;
+}
+
+@keyframes showing-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 .hero__showing span {
@@ -569,10 +599,9 @@ body {
 
 /* Project switcher pill (built by JS) */
 .hero__nav {
-  position: absolute;
-  z-index: 3;
-  right: 126px;
-  bottom: 124px;
+  grid-column: 11 / span 2;
+  justify-self: end;
+  position: relative;
   display: flex;
   gap: 5px;
   padding: 5px;
@@ -595,14 +624,33 @@ body {
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.05em;
-  transition: opacity 0.25s, background 0.25s, color 0.25s;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s, color 0.45s var(--ease);
 }
 
-.hero__nav button:hover,
+.hero__nav button:hover {
+  opacity: 1;
+}
+
 .hero__nav button.is-active {
   opacity: 1;
-  background: #fff;
   color: #0b0b0b; /* fixed: the hero is always dark, in both themes */
+  transition-delay: 0.12s;
+}
+
+/* White disc that travels between numbers: it stretches across the gap,
+   then settles on the new number */
+.hero__nav-dot {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 34px;
+  width: 34px;
+  border-radius: 100px;
+  background: #fff;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease), width 0.55s var(--ease);
 }
 
 /* ---- Sections (shared) ------------------------------------ */
@@ -2114,7 +2162,17 @@ body {
 
   .hero__foot {
     grid-template-columns: 1fr auto;
+    row-gap: 28px;
     margin-top: 55px;
+  }
+
+  .hero__intro {
+    grid-column: 1 / -1;
+  }
+
+  .hero__name--phrase {
+    font-size: clamp(44px, 13vw, 104px);
+    line-height: 0.8;
   }
 
   .hero__intro p {
@@ -2123,7 +2181,8 @@ body {
   }
 
   .hero__foot .round-link {
-    margin-right: 0;
+    grid-column: 1;
+    align-self: center;
   }
 
   .hero__showing {
@@ -2131,12 +2190,11 @@ body {
   }
 
   .hero__nav {
-    top: 158px;
-    bottom: auto;
-    right: var(--pad);
+    grid-column: 2;
   }
 
-  .hero__nav button {
+  .hero__nav button,
+  .hero__nav-dot {
     width: 29px;
     height: 29px;
   }

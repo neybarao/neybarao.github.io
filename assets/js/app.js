@@ -148,13 +148,46 @@
       let current = 0;
       let timer = null;
 
+      const buttons = [];
+      const dot = document.createElement("span");
+      dot.className = "hero__nav-dot";
+      dot.setAttribute("aria-hidden", "true");
+      let settle = null;
+
+      // Stretch the disc over the old and new number, then settle on the new one
+      const place = (from, to, animate) => {
+        const a = buttons[from];
+        const b = buttons[to];
+        clearTimeout(settle);
+        if (!animate || reduced || from === to) {
+          dot.style.transform = `translateX(${b.offsetLeft}px)`;
+          dot.style.width = `${b.offsetWidth}px`;
+          return;
+        }
+        const left = Math.min(a.offsetLeft, b.offsetLeft);
+        const right = Math.max(a.offsetLeft + a.offsetWidth, b.offsetLeft + b.offsetWidth);
+        dot.style.transform = `translateX(${left}px)`;
+        dot.style.width = `${right - left}px`;
+        settle = setTimeout(() => {
+          dot.style.transform = `translateX(${b.offsetLeft}px)`;
+          dot.style.width = `${b.offsetWidth}px`;
+        }, 260);
+      };
+
       const go = (i) => {
+        const prev = current;
         slides[current].img.classList.remove("is-active");
-        nav.children[current].classList.remove("is-active");
+        buttons[current].classList.remove("is-active");
         current = (i + slides.length) % slides.length;
         slides[current].img.classList.add("is-active");
-        nav.children[current].classList.add("is-active");
-        if (showing) showing.textContent = slides[current].title;
+        buttons[current].classList.add("is-active");
+        place(prev, current, true);
+        if (showing) {
+          showing.textContent = slides[current].title;
+          showing.classList.remove("is-changing");
+          void showing.offsetWidth; // restart the animation
+          showing.classList.add("is-changing");
+        }
       };
       const restart = () => {
         if (reduced) return;
@@ -167,13 +200,17 @@
         btn.type = "button";
         btn.textContent = String(i + 1).padStart(2, "0");
         btn.setAttribute("aria-label", sl.title || String(i + 1));
-        btn.addEventListener("click", () => { go(i); restart(); });
+        btn.addEventListener("click", () => { if (i !== current) go(i); restart(); });
         nav.appendChild(btn);
+        buttons.push(btn);
       });
-      hero.appendChild(nav);
+      nav.insertBefore(dot, nav.firstChild);
+      (hero.querySelector(".hero__foot") || hero).appendChild(nav);
 
       slides[0].img.classList.add("is-active");
-      nav.children[0].classList.add("is-active");
+      buttons[0].classList.add("is-active");
+      place(0, 0, false);
+      window.addEventListener("resize", () => place(current, current, false));
       if (showing) showing.textContent = slides[0].title;
       if (slides.length > 1) restart();
     }
