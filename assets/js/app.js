@@ -1,7 +1,7 @@
 /* =========================================================
    Ney Barão, Portfolio · v2
    Language, reveal-on-scroll, kinetic hero, hero slideshow,
-   chromatic glitch headings and cursor orb. No dependencies.
+   chromatic glitch headings and theme toggle. No dependencies.
    All motion respects prefers-reduced-motion.
    ========================================================= */
 (function () {
@@ -18,6 +18,31 @@
   document.querySelectorAll("[data-lang-toggle]").forEach((b) => {
     b.textContent = lang === "pt" ? "EN" : "PT";
   });
+
+  /* ---- Theme: follows the system until the visitor picks one */
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const currentTheme = () =>
+    html.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
+  const labelTheme = () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    const text = lang === "pt"
+      ? (next === "dark" ? "Mudar para tema escuro" : "Mudar para tema claro")
+      : (next === "dark" ? "Switch to dark theme" : "Switch to light theme");
+    document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
+      b.setAttribute("aria-label", text);
+      b.setAttribute("title", text);
+    });
+  };
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      try { localStorage.setItem("nb-theme", next); } catch (e) { /* private mode */ }
+      labelTheme();
+    });
+  });
+  if (darkQuery.addEventListener) darkQuery.addEventListener("change", labelTheme);
+  labelTheme();
 
   /* ---- Fixed header: solid after the first screen -------- */
   const nav = document.querySelector(".nav");

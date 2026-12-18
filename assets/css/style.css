@@ -48,7 +48,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b0b0b;
     --fg: #f1efe8;
     --fg-rgb: 241, 239, 232;
@@ -59,9 +59,17 @@
     --chapter-media: #222822;
   }
 
-  .marquee img {
-    filter: grayscale(1) brightness(0) !important;
-  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --fg: #f1efe8;
+  --fg-rgb: 241, 239, 232;
+  --fg-2: #b4b2ab;
+  --fg-3: #8d8b85;
+  --media-bg: #1a1a1a;
+  --chapter: #151915;
+  --chapter-media: #222822;
 }
 
 @media (max-width: 900px) {
@@ -277,7 +285,6 @@ body {
   gap: 8px;
 }
 
-/* Theme toggle is retired: the design alternates ink/paper by section */
 /* After the hero, the bar gets a solid, blurred background */
 .nav {
   transition: background 0.3s, color 0.3s, border-color 0.3s;
@@ -304,13 +311,36 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  .nav.is-scrolled {
+  :root:not([data-theme="light"]) .nav.is-scrolled {
     background: rgba(11, 11, 11, 0.82);
   }
 }
 
-[data-theme-toggle] {
-  display: none !important;
+:root[data-theme="dark"] .nav.is-scrolled {
+  background: rgba(11, 11, 11, 0.82);
+}
+
+/* Light/dark toggle: follows the system until the visitor picks one */
+.tool-btn[data-theme-toggle] {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.5s var(--ease);
+}
+
+.tool-btn[data-theme-toggle]:hover {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.tool-btn[data-theme-toggle] svg {
+  width: 14px;
+  height: 14px;
 }
 
 .tool-btn {
@@ -572,7 +602,7 @@ body {
 .hero__nav button.is-active {
   opacity: 1;
   background: #fff;
-  color: var(--fg);
+  color: #0b0b0b; /* fixed: the hero is always dark, in both themes */
 }
 
 /* ---- Sections (shared) ------------------------------------ */
@@ -648,6 +678,10 @@ body {
   max-width: 15ch;
   margin-bottom: 42px;
   text-wrap: balance;
+}
+
+.about__body > .btn {
+  margin-bottom: 56px;
 }
 
 .about__cols {
@@ -883,7 +917,6 @@ body {
   grid-column: 1;
   grid-row: 2;
   padding-top: 18px;
-  border-top: 1px solid rgba(var(--fg-rgb), 0.45);
   color: var(--fg-2);
   font-size: 14px;
   line-height: 1.55;
@@ -895,7 +928,6 @@ body {
   display: flex;
   gap: 6px;
   padding-top: 18px;
-  border-top: 1px solid rgba(var(--fg-rgb), 0.45);
 }
 
 #work .tag {
@@ -953,7 +985,7 @@ body {
 }
 
 .lab-home .section__title a:hover {
-  color: var(--acid);
+  color: inherit;
 }
 
 .lab-home .lab-home__more {
@@ -1084,11 +1116,29 @@ body {
   min-height: 92px;
   padding: 18px 0;
   border-bottom: 1px solid rgba(var(--fg-rgb), 0.35);
-  transition: padding-left 0.35s var(--ease), background 0.35s;
 }
 
-.exp-row:hover {
-  padding-left: 12px;
+/* Hover: the row slides in smoothly, role first, then the rest */
+.exp-row > * {
+  transition: transform 0.9s var(--ease), color 0.6s var(--ease);
+}
+
+.exp-row:hover > * {
+  transform: translateX(18px);
+}
+
+.exp-row:hover > :nth-child(2) {
+  transition-delay: 0.04s;
+}
+
+.exp-row:hover > :nth-child(3) {
+  transform: translateX(-6px);
+  transition-delay: 0.08s;
+}
+
+.exp-row:hover .exp-row__years,
+.exp-row:hover .exp-row__company {
+  color: var(--fg);
 }
 
 .exp-row__role {
@@ -1111,8 +1161,8 @@ body {
 .clients {
   position: relative;
   overflow: hidden;
-  background: var(--accent);
-  color: #0b0b0b;
+  background: var(--bg);
+  color: var(--fg);
   padding: 140px var(--pad) 120px;
 }
 
@@ -1140,8 +1190,8 @@ body {
   width: calc(100% + var(--pad) * 2);
   margin-left: calc(var(--pad) * -1);
   overflow: hidden;
-  border-top: 1px solid rgba(11, 11, 11, 0.35);
-  border-bottom: 1px solid rgba(11, 11, 11, 0.35);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding: 22px 0;
 }
 
@@ -1165,7 +1215,17 @@ body {
   flex: none;
   margin-inline: clamp(1.75rem, 4vw, 3.5rem);
   filter: grayscale(1) brightness(0);
-  opacity: 0.85;
+  opacity: 0.8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .marquee img {
+    filter: grayscale(1) brightness(0) invert(1);
+  }
+}
+
+:root[data-theme="dark"] .marquee img {
+  filter: grayscale(1) brightness(0) invert(1);
 }
 
 /* ---- Footer · contact ------------------------------------- */
@@ -1227,7 +1287,7 @@ body {
   width: max-content;
   max-width: 100%;
   margin: 0.08em 0 0 auto;
-  color: var(--accent);
+  color: var(--fg);
   font-size: clamp(30px, 5.4vw, 92px);
   font-weight: 650;
   line-height: 0.9;
@@ -1236,7 +1296,7 @@ body {
 }
 
 .footer__email:hover {
-  color: var(--fg);
+  color: var(--fg-2);
   transform: translateX(-2.5vw);
 }
 
@@ -1340,14 +1400,9 @@ body {
   transition: text-shadow 0.22s;
 }
 
+/* Hover: a faint, static colour fringe, like a slightly misaligned CRT */
 .chromatic.is-formed:hover {
-  animation: crt-shift 1.4s steps(1, end) infinite;
-}
-
-@keyframes crt-shift {
-  0%   { text-shadow: -0.035em -0.02em 0 rgba(255, 40, 40, 0.85), 0.035em 0.02em 0 rgba(30, 90, 255, 0.85); }
-  35%  { text-shadow: 0.03em 0.025em 0 rgba(255, 40, 40, 0.85), -0.03em -0.025em 0 rgba(30, 90, 255, 0.85); }
-  70%  { text-shadow: -0.02em 0.015em 0 rgba(255, 40, 40, 0.85), 0.02em -0.015em 0 rgba(30, 90, 255, 0.85); }
+  text-shadow: -0.012em 0 1.5px rgba(255, 40, 40, 0.3), 0.012em 0 1.5px rgba(30, 90, 255, 0.3);
 }
 
 .chromatic.is-formed .chromatic__layer {

@@ -35,7 +35,7 @@ A referência usa pesos "quebrados" (550, 590, 620, 690) da Geist variável. Ins
 | `--chapter` | `#101311` | banda escura do capítulo Experiments |
 | linhas | `rgba(11,11,11,.22)` em papel, `rgba(241,239,232,.22)` em escuro | hairlines de 1px |
 
-As seções alternam fundo em blocos chapados de ponta a ponta: hero escuro → fundo da página → capítulo escuro → fundo da página → vermelho → fundo da página. O fundo da página é branco no tema claro e `#0b0b0b` no escuro; o tema segue o sistema (`prefers-color-scheme`), sem botão.
+As seções alternam fundo em blocos chapados de ponta a ponta: hero escuro → fundo da página → capítulo escuro → fundo da página (clientes e footer também no fundo da página). O fundo da página é branco no tema claro e `#0b0b0b` no escuro. O tema segue o sistema (`prefers-color-scheme`) até a pessoa clicar no botão redondo do header; a escolha fica salva no navegador (`localStorage`, chave `nb-theme`) e vai no `data-theme` do `<html>`.
 
 ## 3. Grid e espaçamento
 
@@ -55,7 +55,7 @@ As seções alternam fundo em blocos chapados de ponta a ponta: hero escuro → 
 - Número `01` em mono no mesmo recuo do título (`clamp(24px, 4vw, 66px)`), do mesmo lado que ele.
 - Título gigante **sobre a imagem**, a ~4vw da borda e ~8.5vw do pé, alternando esquerda e direita (pares à direita).
 - Abaixo do título, duas pílulas: ano e "View case ↗" (borda branca 44%, fundo 16%, blur 12px; a do case fica branca no hover).
-- Legenda embaixo: hairline 45%, descrição à esquerda, tags em mono à direita.
+- Legenda embaixo, sem linha: descrição à esquerda, tags em mono à direita.
 - Hover: imagem de `scale(1.015)` para `1.045` em 1.3s, saturação 1.08.
 - Entrada: opacidade 0 e `translateY(60px)` até 0 em 0.9–1.1s.
 
@@ -66,9 +66,11 @@ Experiments na home: capítulo com título sticky à esquerda (`0.72fr`) e cards
 - Easing padrão: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Hero: slideshow com crossfade de 1.1s e zoom lento de 6s; as imagens vêm das capas dos cases; pílula com 01, 02… para trocar.
 - Letras do hero se afastam do cursor (transição 0.52s, 0.18s durante o hover).
-- Títulos de seção entram com glitch cromático (camadas rosa `#ff3265` e ciano `#00caff`, 0.76s em steps). No hover, efeito de monitor antigo: cópias vermelha e azul deslocadas em diagonal, sem blur, alternando a cada ~0.5s.
+- Títulos de seção entram com glitch cromático (camadas rosa `#ff3265` e ciano `#00caff`, 0.76s em steps). No hover, franja de monitor antigo estática e discreta: vermelho e azul a 30% de opacidade, deslocados 0.012em na horizontal, com 1.5px de desfoque. Sem animação.
 - Links da nav: sublinhado de 1px que cresce da esquerda.
-- Marquee de clientes: 34s linear, pausa no hover.
+- Experience: no hover a linha desliza 18px para a direita em 0.9s (cargo e anos com pequeno atraso) e o texto de apoio ganha a cor do texto.
+- Marquee de clientes: 34s linear, pausa no hover. Logos em preto no claro e invertidos no escuro.
+- E-mail do footer na cor do texto (não vermelho); no hover desliza para a esquerda.
 - Tudo desliga com `prefers-reduced-motion`.
 
 ## 6. Vídeos (para depois)
@@ -79,4 +81,5 @@ O CSS já tem `.motion-media` (poster + `<video>` cobrindo o card) e o JS dá pl
 
 - Todas as páginas: link da Google Fonts (Geist, Geist Mono, Instrument Serif), remoção do GSAP, versão do CSS/JS, um rótulo "Product Designer / UX·UI / Design Engineer" no meio do cabeçalho.
 - Home EN e PT: o hero foi reorganizado (mesmos textos; entraram "Explore/Explorar" e "Now showing/Em destaque") e passou a mostrar só as capas dos cases; a foto do Ney foi para o About, do meio da tela até a borda direita; cada case ganhou a pílula "View case/Ver case".
+- Todas as páginas: saiu o `data-theme="light"` fixo do `<html>` e entrou um script curto no `<head>` que aplica o tema escolhido antes de desenhar a página (evita piscar).
 - Cases e experiments: nenhum texto ou imagem foi alterado.
