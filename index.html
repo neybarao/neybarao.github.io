@@ -42,8 +42,8 @@
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="/assets/css/style.css?v=11" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@100..900&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=20" rel="stylesheet"/>
 <link href="/site.webmanifest" rel="manifest"/>
 <meta content="#0a0a0a" name="theme-color"/>
 <!-- JSON-LD: Person -->
@@ -132,6 +132,7 @@
 <a aria-label="Ney Barão, home" class="nav__logo" href="/">
       Ney Barão<span aria-hidden="true" class="nav__logo-mark">*</span>
 </a>
+<span class="marker nav__role">Product Designer / UX·UI</span>
 <nav aria-label="Primary" class="nav__links">
 <a href="#work"><span data-lang="en" lang="en">Work</span></a>
 <a href="#experiments"><span data-lang="en" lang="en">Experiments</span></a>
@@ -153,22 +154,27 @@
 </header>
 <main id="main">
 <!-- Hero -->
-<section aria-label="Intro" class="hero">
+<section aria-label="Intro" class="hero" data-hero data-hero-title="Ney Barão">
 <div class="hero__media">
 <picture>
 <source media="(max-width: 720px)" srcset="/assets/img/hero-mobile.jpg"/>
 <img alt="Design Portfolio of Ney Barão" class="hero__img" fetchpriority="high" height="992" src="/assets/img/hero.jpg" width="1586"/>
 </picture>
+<div class="hero__veil"></div>
 </div>
+<p class="marker hero__kicker hero__cred">NN/g Certified UX Professional, UXC #1082021</p>
+<h1 aria-label="Ney Barão" class="hero__name"><span class="hero__line hero__line--serif">Ney</span><span class="hero__line">Barão<span aria-hidden="true" class="hero__name-mark">*</span></span></h1>
+<div class="hero__foot">
 <div class="hero__intro">
 <p>
 <span data-lang="en" lang="en">Hi, I am Ney. A Product Designer specializing in UX/UI, turning complex problems into
             intuitive experiences across health tech, education, and e-commerce.</span>
 
 </p>
-<span class="marker hero__cred">NN/g Certified UX Professional, UXC #1082021</span>
 </div>
-<h1 class="hero__name">Ney Barão<span aria-hidden="true" class="hero__name-mark">*</span></h1>
+<a class="round-link" href="#work"><span>Explore</span><span aria-hidden="true">↓</span></a>
+<p aria-live="polite" class="hero__showing"><span>Now showing</span><strong>Ney Barão</strong></p>
+</div>
 </section>
 <!-- About -->
 <section aria-labelledby="about-h" class="section about" id="about">
@@ -597,8 +603,6 @@
 </svg></a>
 </div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="/assets/js/app.js?v=5"></script>
+<script src="/assets/js/app.js?v=20"></script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+# Guia de estilos · redesign "estilo referência"
+
+Extraído em 18/12/2026 do site de referência (rodrigomoraes.net.br) lendo o CSS computado e as folhas de estilo no navegador. Aqui só entram **estilos e estrutura**; nenhum texto, imagem ou asset da referência foi copiado. Implementação: `assets/css/style.css` e `assets/js/app.js` na branch `redesign/estilo-referencia`.
+
+## 1. Tipografia
+
+| Papel | Fonte | Peso | Tamanho (desktop) | Entrelinha | Tracking |
+|---|---|---|---|---|---|
+| Hero (nome) | Geist | 690 | `clamp(78px, 13.4vw, 218px)` | 0.68 | -0.085em |
+| Hero, linha serif | Instrument Serif itálico | 400 | 1.06em do hero | — | -0.055em |
+| Título de seção (h2) | Geist | 620 | `clamp(52px, 7vw, 112px)` | 0.9 | -0.07em |
+| Título de case sobre a imagem | Geist | 590 | `clamp(52px, 7.2vw, 118px)` | 0.86 | -0.07em |
+| Título do case (página) | Geist | 620 | `clamp(76px, 13vw, 210px)` | 0.78 | -0.08em |
+| Lead / intro do case | Geist | 560 | `clamp(38px, 5.2vw, 78px)` | 0.95 | -0.06em |
+| Contato gigante | Geist | 650 | `clamp(64px, 11.5vw, 190px)` | 0.78 | -0.085em, caixa alta |
+| Corpo | Geist | 400 | 15–16px | 1.5–1.62 | -0.02em |
+| Lead de parágrafo | Geist | 400 | 20px | 1.45 | -0.025em |
+| Eyebrow / labels / anos | Geist Mono | 400 | 8–10px | 1.4 | +0.05 a 0.08em, caixa alta |
+| Nav | Geist | 550 | 13px | — | — |
+| Wordmark | Geist | 620 | 24px | 1 | -0.07em, caixa alta |
+
+A referência usa pesos "quebrados" (550, 590, 620, 690) da Geist variável. Instrument Serif itálico aparece só como contraponto em uma palavra do título (aqui: "Ney").
+
+## 2. Cores
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--ink` | `#0b0b0b` | fundo escuro, texto em papel |
+| `--paper` | `#f1efe8` | fundo claro principal, texto em escuro |
+| `--sand` | `#e7e4dc` | banda clara secundária (experiência) |
+| `--muted` | `#9d9b94` | texto secundário em escuro |
+| `--muted-ink` | `#55534e` | corpo em papel |
+| `--accent` | `#ff2f1c` | seu vermelho (a referência usa `#ff3b20`, quase igual) |
+| `--acid` | `#d7ff3f` | destaque secundário: ponto final do título do case, badges de número, hover |
+| `--chapter` | `#101311` | banda escura do capítulo Experiments |
+| linhas | `rgba(11,11,11,.22)` em papel, `rgba(241,239,232,.22)` em escuro | hairlines de 1px |
+
+As seções alternam fundo em blocos chapados de ponta a ponta: hero escuro → papel → capítulo escuro → areia → vermelho → papel. Não existe mais tema claro/escuro (o botão foi escondido).
+
+## 3. Grid e espaçamento
+
+- Margem lateral: 32px (18px abaixo de 900px). Sem container central: tudo vai de borda a borda.
+- Cabeçalho de seção: grid `0.58fr 1.78fr 0.64fr` (eyebrow | título | intro), gap 32px.
+- Seções: 150px em cima, 96px embaixo (105/72 no mobile).
+- Página de case: intro e blocos de texto em `0.58fr 2.2fr`, gap 5vw; metadados em 6 colunas com hairline em cima.
+- Breakpoint único: 900px.
+
+## 4. Como os cases aparecem (lista cinematográfica)
+
+- Um case por linha, imagem `16 / 8.7` (4/5 no mobile), fundo `#111`.
+- Sombra em dois gradientes (lateral 90° e vertical) por cima da imagem.
+- Número `01` em mono no canto superior esquerdo, "View case ↗" no direito.
+- Título gigante **sobre a imagem**, a ~4vw da borda e ~8.5vw do pé, alternando esquerda e direita (pares à direita).
+- Ano numa pílula com borda branca 44%, fundo 16% e blur 12px.
+- Legenda embaixo: hairline 45%, descrição à esquerda, tags em mono à direita.
+- Hover: imagem de `scale(1.015)` para `1.045` em 1.3s, saturação 1.08.
+- Entrada: opacidade 0 e `translateY(60px)` até 0 em 0.9–1.1s.
+- Cursor vira uma bola vermelha de 58px escrita "View/Ver" sobre os cases.
+
+Experiments na home: capítulo com título sticky à esquerda (`0.72fr`) e cards 4:3 à direita, número em círculo acid de 38px.
+
+## 5. Motion
+
+- Easing padrão: `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Hero: slideshow com crossfade de 1.1s e zoom lento de 6s; as imagens vêm das capas dos cases; pílula com 01, 02… para trocar.
+- Letras do hero se afastam do cursor (transição 0.52s, 0.18s durante o hover).
+- Títulos de seção entram com glitch cromático (camadas rosa `#ff3265` e ciano `#00caff`, 0.76s em steps) e ganham brilho RGB no hover.
+- Links da nav: sublinhado de 1px que cresce da esquerda.
+- Marquee de clientes: 34s linear, pausa no hover.
+- Tudo desliga com `prefers-reduced-motion`.
+
+## 6. Vídeos (para depois)
+
+O CSS já tem `.motion-media` (poster + `<video>` cobrindo o card) e o JS dá play só quando o `<video data-autoplay muted loop playsinline>` está visível. Para trocar a capa de um case por vídeo, basta colocar o `<video>` dentro de `.work-card__media`.
+
+## 7. O que mudou no HTML
+
+- Todas as páginas: link da Google Fonts (Geist, Geist Mono, Instrument Serif), remoção do GSAP, versão do CSS/JS, um rótulo "Product Designer / UX·UI" no meio do cabeçalho.
+- Home EN e PT: só o bloco do hero foi reorganizado (mesmos textos; entraram os rótulos "Explore/Explorar" e "Now showing/Em destaque").
+- Cases e experiments: nenhum texto ou imagem foi alterado.
