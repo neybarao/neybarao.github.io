@@ -19,6 +19,17 @@
     b.textContent = lang === "pt" ? "EN" : "PT";
   });
 
+  /* ---- Fixed header: solid after the first screen -------- */
+  const nav = document.querySelector(".nav");
+  if (nav) {
+    const first = document.querySelector(".hero, .case-hero");
+    const limit = () => (first ? first.offsetHeight - 80 : 40);
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > limit());
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
   /* ---- Reveal on scroll ---------------------------------- */
   const revealTargets = document.querySelectorAll(
     "#work .work-card, .lab-home .work-card, .case-more .work-card, .exp-row, .approach__card, .lab-item, .case-figure, .case-split, .case-metrics"
@@ -85,11 +96,10 @@
   const hero = document.querySelector(".hero[data-hero]");
   if (hero) {
     const media = hero.querySelector(".hero__media");
-    const first = media.querySelector("img");
-    const cards = [...document.querySelectorAll("#work .work-card")];
-    const slides = [{ img: first, title: hero.getAttribute("data-hero-title") || "" }];
+    const veil = media.querySelector(".hero__veil");
+    const slides = [];
 
-    cards.forEach((card) => {
+    document.querySelectorAll("#work .work-card").forEach((card) => {
       const src = card.querySelector(".work-card__media img");
       const title = card.querySelector(".work-card__title");
       if (!src) return;
@@ -97,49 +107,51 @@
       img.alt = "";
       img.setAttribute("aria-hidden", "true");
       img.decoding = "async";
-      img.loading = "lazy";
-      img.src = src.currentSrc || src.src;
-      media.insertBefore(img, media.querySelector(".hero__veil"));
+      if (slides.length) img.loading = "lazy";
+      else img.fetchPriority = "high";
+      img.src = src.getAttribute("src");
+      media.insertBefore(img, veil);
       slides.push({ img, title: title ? title.textContent.trim() : "" });
     });
 
-    const nav = document.createElement("div");
-    nav.className = "hero__nav";
-    nav.setAttribute("role", "group");
-    nav.setAttribute("aria-label", lang === "pt" ? "Trocar imagem" : "Switch image");
-    const showing = hero.querySelector(".hero__showing strong");
-    let current = 0;
-    let timer = null;
+    if (slides.length) {
+      const nav = document.createElement("div");
+      nav.className = "hero__nav";
+      nav.setAttribute("role", "group");
+      nav.setAttribute("aria-label", lang === "pt" ? "Trocar case em destaque" : "Switch featured case");
+      const showing = hero.querySelector(".hero__showing strong");
+      let current = 0;
+      let timer = null;
 
-    function go(i) {
-      slides[current].img.classList.remove("is-active");
-      nav.children[current].classList.remove("is-active");
-      current = (i + slides.length) % slides.length;
-      slides[current].img.classList.add("is-active");
-      nav.children[current].classList.add("is-active");
-      if (showing) showing.textContent = slides[current].title;
+      const go = (i) => {
+        slides[current].img.classList.remove("is-active");
+        nav.children[current].classList.remove("is-active");
+        current = (i + slides.length) % slides.length;
+        slides[current].img.classList.add("is-active");
+        nav.children[current].classList.add("is-active");
+        if (showing) showing.textContent = slides[current].title;
+      };
+      const restart = () => {
+        if (reduced) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(current + 1), 5200);
+      };
+
+      slides.forEach((sl, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(i + 1).padStart(2, "0");
+        btn.setAttribute("aria-label", sl.title || String(i + 1));
+        btn.addEventListener("click", () => { go(i); restart(); });
+        nav.appendChild(btn);
+      });
+      hero.appendChild(nav);
+
+      slides[0].img.classList.add("is-active");
+      nav.children[0].classList.add("is-active");
+      if (showing) showing.textContent = slides[0].title;
+      if (slides.length > 1) restart();
     }
-
-    slides.forEach((s, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = String(i + 1).padStart(2, "0");
-      b.setAttribute("aria-label", s.title || String(i + 1));
-      b.addEventListener("click", () => { go(i); restart(); });
-      nav.appendChild(b);
-    });
-    hero.appendChild(nav);
-
-    function restart() {
-      if (reduced) return;
-      clearInterval(timer);
-      timer = setInterval(() => go(current + 1), 5200);
-    }
-
-    first.classList.add("is-active");
-    nav.children[0].classList.add("is-active");
-    if (showing) showing.textContent = slides[0].title;
-    if (slides.length > 1) restart();
   }
 
   /* ---- Chromatic glitch headings ------------------------- */
@@ -177,29 +189,6 @@
       { threshold: 0.35 }
     );
     document.querySelectorAll(".chromatic").forEach((w) => gio.observe(w));
-  }
-
-  /* ---- Cursor orb over case links ------------------------ */
-  const orbTargets = document.querySelectorAll("#work .work-card__link, .lab-home .work-card__link, .case-more .work-card__link");
-  if (finePointer && !reduced && orbTargets.length) {
-    html.classList.add("has-orb");
-    const orb = document.createElement("div");
-    orb.className = "cursor-orb";
-    orb.setAttribute("aria-hidden", "true");
-    orb.textContent = lang === "pt" ? "Ver" : "View";
-    document.body.appendChild(orb);
-    let x = 0, y = 0, ox = 0, oy = 0, raf = null;
-    function loop() {
-      ox += (x - ox) * 0.22;
-      oy += (y - oy) * 0.22;
-      orb.style.transform = `translate(${ox}px, ${oy}px)`;
-      raf = requestAnimationFrame(loop);
-    }
-    window.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!raf) loop(); }, { passive: true });
-    orbTargets.forEach((t) => {
-      t.addEventListener("pointerenter", () => orb.classList.add("is-active"));
-      t.addEventListener("pointerleave", () => orb.classList.remove("is-active"));
-    });
   }
 
   /* ---- Videos: play only when visible ------------------- */
