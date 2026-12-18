@@ -535,7 +535,7 @@ body {
 }
 
 /* Bottom row on a 12-column grid, everything sits on one bottom line:
-   intro 1–5 · explore 7–8 · now showing 9–10 · switcher 11–12 */
+   intro 1–5 · explore centred (6–7) · now showing over the switcher (10–12) */
 .hero__foot {
   position: relative;
   z-index: 2;
@@ -560,12 +560,25 @@ body {
 }
 
 .hero__foot .round-link {
-  grid-column: 7 / span 2;
-  justify-self: start;
+  grid-column: 6 / span 2;
+  justify-self: center;
+}
+
+/* "Now showing" stacked over the number switcher (wrapper built by JS) */
+.hero__switch {
+  grid-column: 10 / -1;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hero__switch .hero__showing {
+  padding-left: 16px;
 }
 
 .hero__showing {
-  grid-column: 9 / span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -599,8 +612,6 @@ body {
 
 /* Project switcher pill (built by JS) */
 .hero__nav {
-  grid-column: 11 / span 2;
-  justify-self: end;
   position: relative;
   display: flex;
   gap: 5px;
@@ -2171,7 +2182,7 @@ body {
   }
 
   .hero__name--phrase {
-    font-size: clamp(44px, 13vw, 104px);
+    font-size: clamp(36px, 11.2vw, 104px);
     line-height: 0.8;
   }
 
@@ -2183,13 +2194,14 @@ body {
   .hero__foot .round-link {
     grid-column: 1;
     align-self: center;
+    justify-self: start;
   }
 
   .hero__showing {
     display: none;
   }
 
-  .hero__nav {
+  .hero__switch {
     grid-column: 2;
   }
 

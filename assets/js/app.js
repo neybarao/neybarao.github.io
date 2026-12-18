@@ -205,7 +205,12 @@
         buttons.push(btn);
       });
       nav.insertBefore(dot, nav.firstChild);
-      (hero.querySelector(".hero__foot") || hero).appendChild(nav);
+      const switcher = document.createElement("div");
+      switcher.className = "hero__switch";
+      const showingP = hero.querySelector(".hero__showing");
+      if (showingP) switcher.appendChild(showingP);
+      switcher.appendChild(nav);
+      (hero.querySelector(".hero__foot") || hero).appendChild(switcher);
 
       slides[0].img.classList.add("is-active");
       buttons[0].classList.add("is-active");
