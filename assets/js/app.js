@@ -129,6 +129,10 @@
       const title = card.querySelector(".work-card__title");
       if (!src) return;
       const img = document.createElement("img");
+      if (src.hasAttribute("data-lqip")) {
+        img.setAttribute("data-lqip", "");
+        img.style.setProperty("--lqip", src.style.getPropertyValue("--lqip"));
+      }
       img.alt = "";
       img.setAttribute("aria-hidden", "true");
       img.decoding = "async";
@@ -220,6 +224,25 @@
       if (slides.length > 1) restart();
     }
   }
+
+  /* ---- Blurred placeholders: sharpen when the file arrives */
+  const watchLqip = (img) => {
+    if (img.dataset.lqipWatched) return;
+    img.dataset.lqipWatched = "1";
+    const done = (animate) => {
+      img.classList.remove("is-loading");
+      img.classList.add("is-loaded");
+      if (animate) {
+        img.classList.add("is-unblur");
+        img.addEventListener("animationend", () => img.classList.remove("is-unblur"), { once: true });
+      }
+    };
+    if (img.complete && img.naturalWidth) { done(false); return; }
+    img.classList.add("is-loading");
+    img.addEventListener("load", () => done(true), { once: true });
+    img.addEventListener("error", () => done(false), { once: true });
+  };
+  document.querySelectorAll("img[data-lqip]").forEach(watchLqip);
 
   /* ---- Chromatic glitch headings ------------------------- */
   const glitchTargets = document.querySelectorAll(
