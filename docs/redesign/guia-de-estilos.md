@@ -7,7 +7,7 @@ Extraído em 18/12/2026 do site de referência (rodrigomoraes.net.br) lendo o CS
 | Papel | Fonte | Peso | Tamanho (desktop) | Entrelinha | Tracking |
 |---|---|---|---|---|---|
 | Hero (nome) | Geist | 690 | `clamp(78px, 13.4vw, 218px)` | 0.68 | -0.085em |
-| Hero, linha serif | Instrument Serif itálico | 400 | 1.06em do hero | — | -0.055em |
+| Hero, linha serif | Castoro itálico | 400 | 1.06em do hero | — | -0.055em |
 | Título de seção (h2) | Geist | 620 | `clamp(52px, 7vw, 112px)` | 0.9 | -0.07em |
 | Título de case sobre a imagem | Geist | 590 | `clamp(52px, 7.2vw, 118px)` | 0.86 | -0.07em |
 | Título do case (página) | Geist | 620 | `clamp(76px, 13vw, 210px)` | 0.78 | -0.08em |
@@ -19,7 +19,7 @@ Extraído em 18/12/2026 do site de referência (rodrigomoraes.net.br) lendo o CS
 | Nav | Geist | 550 | 13px | — | — |
 | Wordmark | Geist | 620 | 24px | 1 | -0.07em, caixa alta |
 
-A referência usa pesos "quebrados" (550, 590, 620, 690) da Geist variável. Instrument Serif itálico aparece só como contraponto em uma palavra do título (aqui: "Ney").
+A referência usa pesos "quebrados" (550, 590, 620, 690) da Geist variável. Castoro itálico (escolha do Ney, no lugar da Instrument Serif da referência) aparece só como contraponto na primeira linha do hero ("AI speed." / "Ritmo de IA.").
 
 ## 2. Cores
 
@@ -79,7 +79,7 @@ O CSS já tem `.motion-media` (poster + `<video>` cobrindo o card) e o JS dá pl
 
 ## 7. O que mudou no HTML
 
-- Todas as páginas: link da Google Fonts (Geist, Geist Mono, Instrument Serif), remoção do GSAP, versão do CSS/JS, um rótulo "Product Designer / UX·UI / Design Engineer" no meio do cabeçalho.
+- Todas as páginas: link da Google Fonts (Geist, Geist Mono, Castoro), remoção do GSAP, versão do CSS/JS, um rótulo "Product Designer / UX·UI / Design Engineer" no meio do cabeçalho.
 - Home EN e PT: o hero foi reorganizado (mesmos textos; entraram "Explore/Explorar" e "Now showing/Em destaque") e passou a mostrar só as capas dos cases; a foto do Ney foi para o About, do meio da tela até a borda direita; cada case ganhou a pílula "View case/Ver case".
 - Todas as páginas: saiu o `data-theme="light"` fixo do `<html>` e entrou um script curto no `<head>` que aplica o tema escolhido antes de desenhar a página (evita piscar).
 - Cases e experiments: nenhum texto ou imagem foi alterado.

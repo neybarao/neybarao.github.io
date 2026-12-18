@@ -1,6 +1,6 @@
 /* =========================================================
    Ney Barão, Portfolio · v2 (redesign/estilo-referencia)
-   Editorial system: Geist + Geist Mono + Instrument Serif,
+   Editorial system: Geist + Geist Mono + Castoro,
    ink/paper alternating sections, cinematic case list,
    mono eyebrows, hairline rules, expo-out motion.
    ========================================================= */
@@ -37,7 +37,7 @@
   /* Fonts */
   --font-sans: "Geist", Arial, Helvetica, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: "Instrument Serif", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-serif: "Castoro", "Iowan Old Style", Baskerville, Georgia, serif;
 
   /* Layout */
   --pad: 32px;
