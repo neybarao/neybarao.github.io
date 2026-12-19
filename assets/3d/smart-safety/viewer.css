@@ -30,7 +30,7 @@ smart-safety-viewer :focus-visible { outline: 2px solid var(--orange); outline-o
 .ss-langs { gap: 2px; }
 .ss-langs button { min-width: 36px; min-height: 38px; padding: 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .065em; color: var(--muted); }
 .ss-langs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
-.ss-title { font-size: clamp(42px, 6.2vw, 96px); font-weight: 500; letter-spacing: -.075em; line-height: 1; margin: clamp(24px, 4vh, 48px) 0 0; }
+.ss-title { font-size: clamp(42px, 6.2vw, 96px); font-weight: 500; letter-spacing: -.075em; line-height: 1.1; margin: clamp(24px, 4vh, 48px) 0 .07em; }
 .ss-stage { position: relative; height: clamp(310px, 52vh, 620px); touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate; }
 .ss-stage[data-ready] { cursor: grab; }
 .ss-stage[data-dragging] { cursor: grabbing; }
