@@ -85,13 +85,15 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach((node) => {
       const frag = document.createDocumentFragment();
+      let word = null; // keeps each word's letters together, so lines only break at spaces
       [...node.textContent].forEach((ch) => {
-        if (ch.trim() === "") { frag.appendChild(document.createTextNode(ch)); return; }
+        if (ch.trim() === "") { word = null; frag.appendChild(document.createTextNode(ch)); return; }
+        if (!word) { word = document.createElement("span"); word.style.whiteSpace = "nowrap"; frag.appendChild(word); }
         const s = document.createElement("span");
         s.className = "hero-letter";
         s.setAttribute("aria-hidden", "true");
         s.textContent = ch;
-        frag.appendChild(s);
+        word.appendChild(s);
       });
       node.parentNode.replaceChild(frag, node);
     });
