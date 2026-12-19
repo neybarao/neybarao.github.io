@@ -131,14 +131,15 @@
       const img = document.createElement("img");
       if (src.hasAttribute("data-lqip")) {
         img.setAttribute("data-lqip", "");
-        img.style.setProperty("--lqip", src.style.getPropertyValue("--lqip"));
+        img.style.setProperty("--lqip", src.dataset.heroLqip || src.style.getPropertyValue("--lqip"));
       }
       img.alt = "";
       img.setAttribute("aria-hidden", "true");
       img.decoding = "async";
       if (slides.length) img.loading = "lazy";
       else img.fetchPriority = "high";
-      img.src = src.getAttribute("src");
+      img.src = src.dataset.heroSrc || src.getAttribute("src");
+      if (src.dataset.heroPos) img.style.objectPosition = src.dataset.heroPos;
       media.insertBefore(img, veil);
       slides.push({ img, title: title ? title.textContent.trim() : "" });
     });
