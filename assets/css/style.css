@@ -1789,6 +1789,12 @@ body {
   object-fit: cover;
 }
 
+.case-figure--portrait img {
+  display: block;
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
 .case-metrics {
   display: flex;
   flex-direction: column;
