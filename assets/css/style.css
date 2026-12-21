@@ -2517,3 +2517,10 @@ body {
     animation: none;
   }
 }
+
+/* Portrait image (e.g. phone photo) kept at a readable size */
+.case-figure--portrait img {
+  display: block;
+  max-width: 560px;
+  margin-inline: auto;
+}
