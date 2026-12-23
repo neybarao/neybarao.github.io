@@ -35,7 +35,16 @@ smart-safety-viewer :focus-visible { outline: 2px solid var(--orange); outline-o
 .ss-stage[data-ready] { cursor: grab; }
 .ss-stage[data-dragging] { cursor: grabbing; }
 .ss-stage canvas, .ss-poster, .ss-markers { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ss-poster { object-fit: contain; pointer-events: none; }
+.ss-poster { object-fit: contain; pointer-events: none; opacity: .4; transition: opacity .7s ease; }
+.ss-stage canvas { opacity: 0; transition: opacity .7s ease; }
+.ss-stage[data-ready] canvas { opacity: 1; }
+.ss-stage[data-ready] .ss-poster { opacity: 0; }
+.ss-stage:has(.ss-loader[hidden]) .ss-poster { opacity: 1; }
+.ss-loader { position: absolute; z-index: 1; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font-size: 13px; color: var(--ink); pointer-events: none; transition: opacity .3s ease; }
+.ss-stage[data-ready] .ss-loader { opacity: 0; }
+.ss-loader i { display: block; width: 168px; height: 2px; background: var(--line); overflow: hidden; }
+.ss-loader b { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ss-poster, .ss-stage canvas, .ss-loader, .ss-loader b { transition: none; } }
 .ss-no-script { display: block; width: 100%; min-height: 40vh; object-fit: contain; }
 .ss-markers { pointer-events: none; }
 .ss-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(#e8e8e800, var(--paper)); pointer-events: none; }

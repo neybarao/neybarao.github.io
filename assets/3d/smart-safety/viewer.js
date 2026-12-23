@@ -9,6 +9,7 @@ const HOME_YAW = 30 * DEG;
 const HOME_PITCH = 4 * DEG;
 const TURN_SECONDS = 24;
 const ANGLES = 72;
+const MODEL_BYTES = 1820080; // size of goggles.glb, for the loading bar
 
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -267,20 +268,22 @@ function lensMaterial(T, uniforms) {
           float border = smoothstep(0.86 - aa, 0.9, abs(across));
           vec3 color = mix(vec3(0.91, 0.1, 0.36), vec3(1.0, 0.62, 0.74), border);
           color = mix(color, vec3(1.0), chevron);
-          float alpha = inside * max(max(0.72, chevron * 0.96), border * 0.95);
+          float alpha = inside * max(max(0.42, chevron * 0.85), border * 0.7);
           return vec4(color * alpha, alpha);
         }`)
       .replace("#include <opaque_fragment>", `
         float facing = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
-        float smoke = mix(0.34, 0.6, smoothstep(-0.028, 0.02, vPart.y)) + 0.3 * pow(1.0 - facing, 3.0);
-        smoke = min(mix(smoke, 0.88, uDim), 0.94);
+        float smoke = mix(0.16, 0.36, smoothstep(-0.028, 0.02, vPart.y)) + 0.26 * pow(1.0 - facing, 3.0);
+        smoke = min(mix(smoke, 0.5, uDim), 0.9);
         outgoingLight = reflectedLight.directSpecular + reflectedLight.indirectSpecular * mix(1.0, 0.55, uDim) + vec3(0.012, 0.015, 0.018) * smoke;
         diffuseColor.a = smoke;
         #include <opaque_fragment>`)
       // After tone mapping, so the interface keeps the exact colours of the case.
       .replace("#include <dithering_fragment>", `#include <dithering_fragment>
         if (uUiLevel > 0.001 && abs(vPartNormal.z) > 0.2) {
-          vec2 p = vec2(vPart.x * sign(vPartNormal.z), vPart.y);
+          // Seen from inside, each element turns around in place: it stays over the same eye and still reads left to right.
+          vec2 p = vPart.xy;
+          if (vPartNormal.z < 0.0) p.x = (p.x < 0.0 ? -0.074 : 0.074) - p.x;
           vec4 ui = texture2D(uUi, (p - vec2(${LENS.x}, ${LENS.y})) / vec2(${LENS.w}, ${LENS.h}));
           vec4 route = exitRoute(p) * uRoute;
           ui = ui + route * (1.0 - ui.a);
@@ -313,7 +316,7 @@ function drawInterface(canvas, scene, copy, font) {
   const panel = (x, y, w, h, stroke) => {
     g.beginPath();
     g.roundRect(x, y, w, h, 1.6);
-    g.fillStyle = "rgba(8,24,26,.78)";
+    g.fillStyle = "rgba(8,26,28,.4)";
     g.fill();
     g.strokeStyle = stroke;
     g.lineWidth = 0.22;
@@ -327,7 +330,7 @@ function drawInterface(canvas, scene, copy, font) {
     const left = -33 - width / 2;
     g.beginPath();
     g.roundRect(left, -14.6, width, 6.6, 3.3);
-    g.fillStyle = "#e91a5b";
+    g.fillStyle = "rgba(233,26,91,.72)";
     g.fill();
     text(copy.turn, left + 7, -10, 3.7, 600, "#fff");
     g.strokeStyle = "#fff";
@@ -344,7 +347,7 @@ function drawInterface(canvas, scene, copy, font) {
     // Mine map
     panel(17, -15.5, 39, 27, "rgba(98,205,190,.55)");
     const tunnels = new Path2D("M22 -7.500H31.500Q36.500 -7.500 36.500 -2.500V4M31 -7.500V-12.500M36.500 -1H25.500V3.500M36.500 -5Q38.500 -10 45 -10H52M45 -10V2M36.500 2H52M50 -10V-2.500");
-    for (const [color, size] of [["#5fcfbd", 2.7], ["#0c2a2c", 2.1]]) {
+    for (const [color, size] of [["rgba(116,226,208,.85)", 2.7], ["#123c3d", 2.1]]) {
       g.strokeStyle = color;
       g.lineWidth = size;
       g.stroke(tunnels);
@@ -359,7 +362,7 @@ function drawInterface(canvas, scene, copy, font) {
     g.fillStyle = "#fff";
     g.fill(new Path2D("M36.500 0.600L38.300 5L36.500 4.100L34.700 5Z"));
     text(copy.exit, 20.3, -10.3, 2.5, 600, "#fff");
-    text(copy.time, 20, 9.3, 2.7, 400, "#a9d8d0");
+    text(copy.time, 20, 9.3, 2.7, 400, "#e0f5f1");
     text(copy.minutes, 53, 9.4, 3.7, 600, "#fff", "right");
   } else {
     // Caution card
@@ -379,7 +382,7 @@ function drawInterface(canvas, scene, copy, font) {
 
     // Outline of the spill
     const spill = new Path2D("M23 11C26 7.500 33 8.200 37 6.600C42 4.800 49 5.600 54 8.200C57 9.800 59 12 56.500 14C54.500 15.600 55.500 18 51 19.600C46 21.400 41 20.300 36 21.600C30 23 25.500 21.500 24.800 18.700C24.300 16.700 20.500 14 23 11Z");
-    g.fillStyle = "rgba(255,181,31,.2)";
+    g.fillStyle = "rgba(255,181,31,.12)";
     g.fill(spill);
     g.shadowColor = "#ffb51f";
     g.shadowBlur = 22;
@@ -481,7 +484,9 @@ class SmartSafetyViewer extends HTMLElement {
         <div class="ss-langs" role="group"><button lang="en" data-lang="en" aria-label="English">EN</button><button lang="pt" data-lang="pt" aria-label="Português">PT</button></div></div>
       <p class="ss-title"></p>
       <div class="ss-stage" role="group" tabindex="0">
-        <img class="ss-poster" src="${asset("poster.webp?v=4")}" alt=""><div class="ss-markers"></div>
+        <img class="ss-poster" src="${asset("poster.webp?v=5")}" alt="">
+        <div class="ss-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span><i><b></b></i></div>
+        <div class="ss-markers"></div>
         <div class="ss-scenes" role="group" hidden><button></button><button></button></div>
       </div>
       <div class="ss-toolbar"><p class="ss-hint">${icon("drag")}<span></span></p>
@@ -548,10 +553,14 @@ class SmartSafetyViewer extends HTMLElement {
     this.updateCopy();
     this.visibility = new IntersectionObserver(([entry]) => {
       this.visible = entry.isIntersecting;
-      if (this.visible && !this.started) this.load();
       this.schedule();
     });
     this.visibility.observe(this);
+    // Load a couple of screens ahead, so the model is usually ready by the time it scrolls in.
+    this.approach = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !this.started) this.load();
+    }, { rootMargin: "1600px 0px" });
+    this.approach.observe(this);
     this.on(document, "visibilitychange", () => this.schedule());
     this.sizing = new ResizeObserver(() => this.resize());
     this.sizing.observe(this.stage);
@@ -574,7 +583,9 @@ class SmartSafetyViewer extends HTMLElement {
     this.stage.setAttribute("aria-description", copy.keyboard);
     this.$(".ss-poster").alt = copy.poster;
     this.$(".ss-hint span").textContent = this.failed ? copy.unavailable : this.ready ? copy.hint : copy.loading;
-    this.$(".ss-hint").hidden = this.active >= 0;
+    this.$(".ss-hint").hidden = this.active >= 0 || !(this.ready || this.failed);
+    this.$(".ss-loader span").textContent = copy.loading;
+    this.$(".ss-loader").setAttribute("aria-label", copy.loading);
     this.$(".ss-controls").hidden = !this.ready;
     const still = this.paused || this.active >= 0;
     const pause = this.$(".ss-pause");
@@ -700,33 +711,62 @@ class SmartSafetyViewer extends HTMLElement {
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) this.on(stage, type, end);
   }
 
+  // Loading bar, 0..1. It only moves forward.
+  progress(value) {
+    this.loaded = Math.max(this.loaded || 0, value);
+    this.$(".ss-loader b").style.transform = `scaleX(${this.loaded})`;
+    this.$(".ss-loader").setAttribute("aria-valuenow", Math.round(this.loaded * 100));
+  }
+
   async load() {
     this.started = true;
+    this.loaded = 0;
     const events = this.events;
-    const download = async (path) => {
+    // onChunk gets the bytes received so far. Sizes are not read from Content-Length, which counts compressed bytes.
+    const download = async (path, onChunk) => {
       const response = await fetch(asset(path), { signal: events.signal });
       if (!response.ok) throw new Error(`${path} request failed (${response.status})`);
-      return response.arrayBuffer();
+      if (!onChunk || !response.body) return response.arrayBuffer();
+      const chunks = [];
+      let bytes = 0;
+      const reader = response.body.getReader();
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        chunks.push(part.value);
+        onChunk((bytes += part.value.length));
+      }
+      return new Blob(chunks).arrayBuffer();
+    };
+    // The preparation is cut into short steps, with room between them for the page to scroll and paint.
+    const stopped = async (progress) => {
+      if (!events.signal.aborted) this.progress(progress);
+      await new Promise((resolve) => setTimeout(resolve, 16));
+      return events.signal.aborted || this.failed;
     };
     try {
       const [T, { GLTFLoader }, { mergeGeometries }, model, occlusion] = await Promise.all([
         import("./three-6S5IAQ2M.js"),
         import("./three-ISJ5VSF3.js"),
         import("./three-4J4NAY4I.js"),
-        download("goggles.glb"),
+        download("goggles.glb", (bytes) => events.signal.aborted || this.progress(0.7 * Math.min(1, bytes / MODEL_BYTES))),
         download("ao.bin").catch(() => null),
       ]);
-      if (events.signal.aborted) return;
+      if (await stopped(0.72)) return;
       this.T = T;
       this.buildRenderer(T);
+      if (await stopped(0.78)) return;
       const gltf = await new GLTFLoader().parseAsync(model, asset("./"));
-      if (events.signal.aborted || this.failed) {
+      if (await stopped(0.82)) {
         disposeModel(gltf.scene);
         return;
       }
       this.source = gltf.scene;
       this.buildProduct(T, mergeGeometries, occlusion && new Uint8Array(occlusion));
+      if (await stopped(0.86)) return;
       this.measure();
+      if (await stopped(0.9)) return;
+      // Compiles the shaders off the main thread where the browser can.
+      await this.renderer.compileAsync(this.scene, this.camera);
+      if (await stopped(0.96)) return;
       this.anchors = FEATURES.filter((feature) => feature.point).map((feature) => ({
         point: new T.Vector3(...feature.point),
         at: new T.Vector3(),
@@ -739,12 +779,13 @@ class SmartSafetyViewer extends HTMLElement {
       this.ray = new T.Raycaster();
       this.hits = [];
       this.ndc = new T.Vector2();
-      this.ready = true;
-      this.stage.dataset.ready = "";
       this.paintInterface();
-      document.fonts?.load("600 40px Geist").then(() => this.ready && this.paintInterface(), () => {});
+      this.ready = true;
       this.resize();
-      if (this.visible && !document.hidden) this.draw(true);
+      this.draw(true); // even off screen: the first frame uploads everything to the graphics chip
+      if (await stopped(1)) return;
+      this.stage.dataset.ready = ""; // fades from the still image to the model
+      document.fonts?.load("600 40px Geist").then(() => this.ready && this.paintInterface(), () => {});
       this.updateCopy();
       this.schedule();
     } catch (error) {
@@ -1143,7 +1184,6 @@ class SmartSafetyViewer extends HTMLElement {
     this.glow.material.uniforms.pixelsPerMetre.value = this.renderer.domElement.height / height;
     this.renderer.render(this.scene, camera);
     this.placeMarkers(force, time);
-    this.$(".ss-poster").hidden = true;
   }
 
   placeMarkers(force, time) {
@@ -1187,7 +1227,7 @@ class SmartSafetyViewer extends HTMLElement {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     delete this.stage.dataset.ready;
-    this.$(".ss-poster").hidden = false;
+    this.$(".ss-loader").hidden = true;
     this.markers.forEach((marker) => (marker.hidden = true));
     this.releaseGraphics();
     this.updateCopy();
@@ -1217,12 +1257,13 @@ class SmartSafetyViewer extends HTMLElement {
     this.frame = 0;
     this.sizing.disconnect();
     this.visibility.disconnect();
+    this.approach.disconnect();
     this.langWatch.disconnect();
     this.releaseGraphics();
     this.started = this.ready = this.visible = this.failed = false;
     this.goal = this.drag = this.shot = this.shotGoal = this.nextShot = null;
     this.occludersAt = undefined;
-    this.innerHTML = `<img class="ss-no-script" src="${asset("poster.webp?v=4")}" alt="Smart Safety AR">`;
+    this.innerHTML = `<img class="ss-no-script" src="${asset("poster.webp?v=5")}" alt="Smart Safety AR">`;
   }
 }
 
