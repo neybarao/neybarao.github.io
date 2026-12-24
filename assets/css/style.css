@@ -1870,6 +1870,17 @@ body {
   background: #202020;
 }
 
+/* An odd number of cards: the next case opens the band at full width */
+@media (min-width: 901px) {
+  .case-more .work-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .case-more .work-card:first-child:nth-last-child(odd) .work-card__media {
+    aspect-ratio: 16 / 8.7;
+  }
+}
+
 .case-more .work-card__media img {
   width: 100%;
   height: 100%;
