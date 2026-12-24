@@ -57,7 +57,7 @@
 
   /* ---- Reveal on scroll ---------------------------------- */
   const revealTargets = document.querySelectorAll(
-    "#work .work-card, .lab-home .work-card, .case-more .work-card, .exp-row, .approach__card, .lab-item, .case-figure, .case-split, .case-metrics"
+    "#work .work-card, .lab-home .work-card, .case-more .work-card, .work-index .work-card, .exp-row, .approach__card, .lab-item, .case-figure, .case-split, .case-metrics"
   );
   revealTargets.forEach((el) => el.classList.add("reveal"));
 

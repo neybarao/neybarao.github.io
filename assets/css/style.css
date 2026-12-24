@@ -1858,13 +1858,15 @@ body {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.case-more .work__grid {
+.case-more .work__grid,
+.work-index .work__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 86px 18px;
 }
 
-.case-more .work-card__media {
+.case-more .work-card__media,
+.work-index .work-card__media {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #202020;
@@ -1881,19 +1883,22 @@ body {
   }
 }
 
-.case-more .work-card__media img {
+.case-more .work-card__media img,
+.work-index .work-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.8s var(--ease), filter 0.5s;
 }
 
-.case-more .work-card__link:hover img {
+.case-more .work-card__link:hover img,
+.work-index .work-card__link:hover img {
   transform: scale(1.035);
   filter: saturate(1.08) contrast(1.02);
 }
 
-.case-more .work-card__meta {
+.case-more .work-card__meta,
+.work-index .work-card__meta {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1902,21 +1907,42 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.case-more .work-card__title {
+.case-more .work-card__title,
+.work-index .work-card__title {
   font-size: clamp(25px, 2.4vw, 40px);
   font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.055em;
 }
 
-.case-more .work-card__desc {
+.case-more .work-card__desc,
+.work-index .work-card__desc {
   margin-top: 13px;
   color: rgba(255, 255, 255, 0.62);
   font-size: 13px;
 }
 
-.case-more .work-card__tags {
+.case-more .work-card__tags,
+.work-index .work-card__tags {
   display: none;
+}
+
+/* All cases · same cards on the page background */
+.work-index {
+  background: var(--bg);
+  padding-top: 40px;
+}
+
+.work-index .work-card__media {
+  background: var(--media-bg);
+}
+
+.work-index .work-card__meta {
+  border-bottom-color: var(--line-strong);
+}
+
+.work-index .work-card__desc {
+  color: var(--fg-2);
 }
 
 /* ===========================================================
@@ -2443,7 +2469,8 @@ body {
   }
 
   .case-metrics__grid,
-  .case-more .work__grid {
+  .case-more .work__grid,
+  .work-index .work__grid {
     grid-template-columns: 1fr;
   }
 

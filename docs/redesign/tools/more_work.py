@@ -1,4 +1,4 @@
-"""Rebuild the "More work" band at the end of every case page.
+"""Rebuild the "More work" band on every case page and the all-cases pages (work/index.html).
 
 Run from the repo root: python3 -I docs/redesign/tools/more_work.py
 The home pages (index.html and pt/index.html) are the source: every case listed
@@ -43,6 +43,17 @@ def render(c):
 </li>
 '''
 
+INDEX = re.compile(r'(<section[^>]*class="section work-index">\n<ul class="work__grid">\n).*?(</ul>\n</section>)', re.S)
+
+def fill(page, pattern, cards):
+    s = open(page, encoding="utf-8").read()
+    n, count = pattern.subn(lambda m: m.group(1) + cards + m.group(2), s)
+    if count != 1:
+        sys.exit(f"{page}: expected one list of cases, found {count}")
+    if n != s:
+        open(page, "w", encoding="utf-8").write(n)
+        print("updated", page)
+
 for home in ("index.html", "pt/index.html"):
     items = cases(home)
     listed = {c["href"].lstrip("/") for c in items}
@@ -52,12 +63,6 @@ for home in ("index.html", "pt/index.html"):
         if name.endswith(".html") and name != "index.html" and page not in listed:
             print("warning: not on the home, so nothing links to it:", page)
     for i, c in enumerate(items):
-        page = c["href"].lstrip("/")
-        s = open(page, encoding="utf-8").read()
-        cards = "".join(render(x) for x in items[i + 1:] + items[:i])
-        n, count = SECTION.subn(lambda m: m.group(1) + cards + m.group(2), s)
-        if count != 1:
-            sys.exit(f"{page}: expected one case-more section, found {count}")
-        if n != s:
-            open(page, "w", encoding="utf-8").write(n)
-            print("updated", page)
+        order = items[i + 1:] + items[:i]
+        fill(c["href"].lstrip("/"), SECTION, "".join(map(render, order)))
+    fill(f"{folder}/index.html", INDEX, "".join(map(render, items)))
