@@ -69,7 +69,7 @@ Cases selecionados (cada um leva à sua própria página):
 
 ## Clientes
 
-Carnival Cruise Lines, Elevance Health, SENAC, Amaggi, Resonate, GT7.
+Elevance Health, SENAC, Amaggi, Resonate, GT7.
 
 ---
 

@@ -38,7 +38,7 @@ Trabalhos em health tech, education e e-commerce.
 | 2012 – 2014 | UI Designer | Sourcebits |
 
 ### Clientes (logos)
-Carnival Cruise Lines · Elevance Health · SENAC · Amaggi · Resonate · GT7
+Elevance Health · SENAC · Amaggi · Resonate · GT7
 
 ### CTA / Footer
 - Available for Work
@@ -201,7 +201,6 @@ This case study reinforced the importance of validating user needs early, adapti
 | senac-cover.png | Capa Senac |
 | senac-reel01-1618x770.png | Senac |
 | original-2e49e4bceec1546784591c259666952e.png | Senac |
-| logo-carnival-1.webp | Logo cliente — Carnival |
 | logo-elevancehealth-1.webp | Logo cliente — Elevance Health |
 | logo-senac-1.webp | Logo cliente — SENAC |
 | logo-amaggi-1.webp | Logo cliente — Amaggi |

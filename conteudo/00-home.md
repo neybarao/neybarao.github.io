@@ -75,9 +75,9 @@ Curated case studies (each links to its own page):
 
 ## Clients
 
-Carnival Cruise Lines, Elevance Health, SENAC, Amaggi, Resonate, GT7.
+Elevance Health, SENAC, Amaggi, Resonate, GT7.
 
-> Logos: `logo-carnival-1.webp`, `logo-elevancehealth-1.webp`, `logo-senac-1.webp`, `logo-amaggi-1.webp`, `logo-resonatecraft.webp`, `logo-gt7-1.webp` (em `../portfolio-novo/imagens/`)
+> Logos: `logo-elevancehealth-1.webp`, `logo-senac-1.webp`, `logo-amaggi-1.webp`, `logo-resonatecraft.webp`, `logo-gt7-1.webp` (em `../portfolio-novo/imagens/`)
 
 ---
 
