@@ -285,14 +285,29 @@
   }
 
   /* ---- Videos: play only when visible ------------------- */
+  // Covers keep their image when motion or data should be saved, or if play() fails
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
   const vids = document.querySelectorAll("video[data-autoplay]");
-  if (vids.length && "IntersectionObserver" in window) {
+  if (vids.length && !reduced && !saveData && "IntersectionObserver" in window) {
     const vio = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting && !reduced) e.target.play().catch(() => {});
+        if (e.isIntersecting) e.target.play().catch(() => {});
         else e.target.pause();
       });
     }, { threshold: 0.2 });
-    vids.forEach((v) => vio.observe(v));
+    // Start downloading a little before the cover scrolls into view
+    const lio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.preload = "auto";
+        lio.unobserve(e.target);
+      });
+    }, { rootMargin: "60% 0px" });
+    vids.forEach((v) => {
+      v.muted = true;
+      v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+      lio.observe(v);
+      vio.observe(v);
+    });
   }
 })();

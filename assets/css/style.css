@@ -880,6 +880,20 @@ body {
   transition: transform 1.3s var(--ease), filter 0.6s;
 }
 
+/* The cover image stays underneath: the video only fades in once it is
+   really playing, so the image is what shows if it can't load or autoplay. */
+#work .work-card__media .cover-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 1.3s var(--ease), filter 0.6s;
+}
+
+#work .work-card__media .cover-video.is-playing {
+  opacity: 1;
+}
+
 #work .work-card__link:hover .work-card__media img,
 #work .work-card__link:hover .work-card__media video {
   transform: scale(1.045);
