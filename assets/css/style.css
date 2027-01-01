@@ -2575,3 +2575,8 @@ body {
     animation: none;
   }
 }
+
+/* Cook Mate cover: keep her face in the portrait crop on phones */
+[src*="cookmate-cover-2027"] {
+  object-position: 50% 50%;
+}
