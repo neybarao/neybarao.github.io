@@ -1,0 +1,31 @@
+/* Horizontal rail of app screens, close to real size */
+.rail{--bg:#ead9c3;--ink:#1c1712;--ink-2:#5b4f42;--edge:#0b0b0b;margin:0;padding:clamp(40px,4.4vw,72px) 0 clamp(4px,1vw,16px);background:var(--bg);color:var(--ink);overflow:hidden}
+.rail--sky{--bg:#d5e3f0;--ink:#0d2238;--ink-2:#42566b}
+.rail--mint{--bg:#a9cfcb;--ink:#0c2624;--ink-2:#2f4e4b}
+.rail--navy{--bg:#1b2747;--ink:#f6f7fa;--ink-2:#b9c3d8;--edge:#04060c}
+.rail--night{--bg:#05090f;--ink:#f4f6f9;--ink-2:#a3adbb;--edge:#27303c}
+.rail__head{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px;padding:0 var(--pad);margin-bottom:clamp(24px,2.6vw,40px)}
+.rail__title{margin:0;font-size:clamp(20px,1.8vw,28px);font-weight:560;line-height:1.1;letter-spacing:-.035em}
+.rail__nav{display:flex;gap:8px}
+.rail__nav[hidden]{display:none}
+.rail__nav button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;transition:opacity .25s,background-color .25s,color .25s}
+.rail__nav button:disabled{opacity:.3;cursor:default}
+.rail__track{display:flex;gap:clamp(20px,2.6vw,44px);overflow-x:auto;padding:0 var(--pad) 40px;scroll-padding-inline:var(--pad);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail__track::-webkit-scrollbar{display:none}
+.rail__track:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.rail__track.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail__track.can-drag:not(.is-drag){cursor:grab}
+.rail figure{flex:0 0 clamp(264px,25vw,390px);margin:0;scroll-snap-align:start}
+.rail figure:first-child{margin-inline-start:auto}
+.rail figure:last-child{margin-inline-end:auto}
+.rail__phone{overflow:hidden;border:clamp(5px,.5vw,8px) solid var(--edge);border-radius:16%/7.4%;background:var(--edge);box-shadow:0 26px 44px -22px rgba(0,0,0,.42)}
+.rail__phone img{display:block;width:100%;height:auto}
+.rail figcaption{margin-top:20px;padding-inline:4px;color:var(--ink-2);font-size:15px;line-height:1.45;text-wrap:pretty}
+.rail figcaption strong{display:block;margin-bottom:2px;color:var(--ink);font-weight:600}
+@media(hover:hover){.rail__nav button:not(:disabled):hover{background:var(--ink);color:var(--bg)}}
+@media(max-width:700px){
+.rail figure{flex-basis:min(72vw,320px);scroll-snap-align:center}
+.rail__track{scroll-snap-type:x mandatory}
+.rail__nav{display:none}
+.rail__head{min-height:0}
+}
